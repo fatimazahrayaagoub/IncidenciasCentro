@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incidencias Centro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <div class="brand">Incidencias Centro</div>
+        <div id="sessionInfo" class="session-info">Gestión de incidencias</div>
+    </div>
+    <button id="logoutBtn" class="btn btn-light hidden" type="button">Cerrar sesión</button>
+</header>
+
+<main class="container">
+    <div id="message" class="message hidden" role="status" aria-live="polite"></div>
+
+    <section id="authPanel" class="panel auth-panel">
+        <h1>Bienvenido</h1>
+        <p class="subtitle">Accede para gestionar las incidencias del centro.</p>
+        <div class="tabs">
+            <button id="showLogin" class="tab active" type="button">Iniciar sesión</button>
+            <button id="showRegister" class="tab" type="button">Crear cuenta</button>
+        </div>
+
+        <form id="loginForm">
+            <div class="field">
+                <label for="loginEmail">Correo electrónico</label>
+                <input id="loginEmail" type="email" required autocomplete="username">
+            </div>
+            <div class="field">
+                <label for="loginPassword">Contraseña</label>
+                <input id="loginPassword" type="password" required autocomplete="current-password">
+            </div>
+            <button class="btn" type="submit">Entrar</button>
+        </form>
+
+        <form id="registerForm" class="hidden">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="regNombre">Nombre</label>
+                    <input id="regNombre" maxlength="100" required>
+                </div>
+                <div class="field">
+                    <label for="regApellido">Apellido</label>
+                    <input id="regApellido" maxlength="100" required>
+                </div>
+                <div class="field">
+                    <label for="regDni">DNI</label>
+                    <input id="regDni" placeholder="12345678A" pattern="[0-9]{8}[A-Za-z]" maxlength="9" required>
+                </div>
+                <div class="field">
+                    <label for="regTelefono">Teléfono</label>
+                    <input id="regTelefono" type="tel" placeholder="600123456" pattern="[6-9][0-9]{8}">
+                </div>
+            </div>
+            <div class="field">
+                <label for="regEmail">Correo electrónico</label>
+                <input id="regEmail" type="email" maxlength="100" required>
+            </div>
+            <div class="field">
+                <label for="regPassword">Contraseña (mínimo 8 caracteres)</label>
+                <input id="regPassword" type="password" minlength="8" maxlength="72" required autocomplete="new-password">
+            </div>
+            <button class="btn" type="submit">Registrarme</button>
+        </form>
+    </section>
+
+    <section id="appPanel" class="hidden">
+        <section class="panel dashboard-heading">
+            <div>
+                <h1>Panel de incidencias</h1>
+                <p id="welcomeText" class="subtitle"></p>
+            </div>
+            <div class="button-row">
+                <button id="myIncidentsBtn" class="btn btn-secondary" type="button">Mis incidencias</button>
+                <button id="allIncidentsBtn" class="btn btn-secondary hidden" type="button">Todas las incidencias</button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Crear una incidencia</h2>
+            <form id="incidentForm">
+                <div class="field">
+                    <label for="incidentTitle">Título</label>
+                    <input id="incidentTitle" maxlength="100" required>
+                </div>
+                <div class="field">
+                    <label for="incidentDescription">Descripción</label>
+                    <textarea id="incidentDescription" required></textarea>
+                </div>
+                <button class="btn" type="submit">Crear incidencia</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2 id="listTitle">Mis incidencias</h2>
+                <button id="refreshBtn" class="btn btn-secondary btn-small" type="button">Actualizar</button>
+            </div>
+            <div id="incidentsList" class="incident-grid">
+                <div class="empty-state">Todavía no hay incidencias que mostrar.</div>
+            </div>
+        </section>
+
+        <section id="adminPanel" class="panel hidden">
+            <h2>Administración de usuarios</h2>
+            <p class="subtitle">Consulta los usuarios y modifica sus roles.</p>
+            <div id="usersList"></div>
+        </section>
+    </section>
+</main>
+</body>
+</html>

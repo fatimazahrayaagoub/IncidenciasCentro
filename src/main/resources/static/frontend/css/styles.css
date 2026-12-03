@@ -1,0 +1,93 @@
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172033;
+    background: #f3f6fb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, textarea, select { font: inherit; }
+.topbar {
+    background: #172b4d;
+    color: #fff;
+    padding: 18px max(20px, calc((100% - 1120px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+.brand { font-size: 21px; font-weight: 750; }
+.session-info { color: #cbd5e1; font-size: 13px; margin-top: 4px; }
+.container { max-width: 1120px; margin: 32px auto; padding: 0 20px; }
+.panel {
+    background: #fff;
+    border: 1px solid #e3e9f2;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 5px 20px #1c31500a;
+    margin-bottom: 20px;
+}
+.auth-panel { max-width: 650px; margin: 35px auto; }
+h1 { font-size: 26px; margin: 0 0 8px; }
+h2 { font-size: 19px; margin: 0 0 16px; }
+h3 { font-size: 17px; margin: 0 0 8px; }
+.subtitle { color: #68758a; margin: 5px 0 20px; }
+.tabs, .button-row, .section-heading, .actions, .toolbar, .user-row, .user-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+.tabs { margin: 20px 0; }
+.tab {
+    border: 0; border-radius: 8px; padding: 10px 15px;
+    background: #e8eef8; color: #284365; cursor: pointer; font-weight: 650;
+}
+.tab.active { background: #245fc5; color: #fff; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 13px; }
+label { font-size: 13px; font-weight: 650; color: #42516a; }
+input, textarea, select {
+    width: 100%; padding: 11px 12px; border: 1px solid #cfd8e5;
+    border-radius: 8px; background: #fff; color: #172033;
+}
+textarea { min-height: 100px; resize: vertical; }
+input:focus, textarea:focus, select:focus { outline: 2px solid #b8d2ff; border-color: #3978d6; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.btn {
+    border: 0; border-radius: 8px; padding: 10px 15px;
+    background: #245fc5; color: #fff; font-weight: 650; cursor: pointer;
+}
+.btn:hover { filter: brightness(.96); }
+.btn-secondary, .btn-light { background: #e8eef8; color: #284365; }
+.btn-danger { background: #b93838; }
+.btn-small { padding: 7px 10px; font-size: 13px; }
+.hidden { display: none !important; }
+.message { padding: 12px 14px; border-radius: 8px; margin-bottom: 18px; white-space: pre-wrap; }
+.message.error { background: #fff0f0; color: #9e2525; border: 1px solid #f3caca; }
+.message.success { background: #eaf8ef; color: #176536; border: 1px solid #c9ebd4; }
+.dashboard-heading, .section-heading { justify-content: space-between; }
+.dashboard-heading { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+.incident-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 13px; }
+.incident-card { border: 1px solid #e1e7f0; border-radius: 11px; padding: 16px; min-width: 0; }
+.incident-card p { color: #59677c; overflow-wrap: anywhere; }
+.status {
+    display: inline-block; padding: 4px 9px; border-radius: 30px;
+    background: #edf2fa; color: #345071; font-size: 12px; font-weight: 700;
+}
+.status.ABIERTA { background: #fff3d8; color: #8b5a00; }
+.status.EN_PROCESO { background: #e6f0ff; color: #2056a4; }
+.status.RESUELTA { background: #e4f6e9; color: #226b3a; }
+.toolbar { justify-content: space-between; margin-bottom: 12px; }
+.empty-state { padding: 28px; text-align: center; color: #718096; border: 1px dashed #cbd5e1; border-radius: 10px; grid-column: 1 / -1; }
+.detail-box { border-top: 1px solid #edf0f5; margin-top: 12px; padding-top: 8px; }
+.user-row { justify-content: space-between; padding: 13px 0; border-bottom: 1px solid #edf0f5; }
+.user-row:last-child { border-bottom: 0; }
+.user-info { min-width: 180px; }
+.user-info strong, .user-info small { display: block; }
+.user-info small { color: #718096; margin-top: 4px; }
+.user-actions select { min-width: 150px; }
+@media (max-width: 650px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .container { margin: 20px auto; }
+    .topbar { align-items: flex-start; }
+    .user-row { align-items: flex-start; flex-direction: column; }
+}

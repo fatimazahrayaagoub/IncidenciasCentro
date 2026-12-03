@@ -1,0 +1,13 @@
+package org.example.incidenciascentro;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class IncidenciasCentroApplicationTests {
+
+    @Test
+    void contextLoads() {
+    }
+
+}
