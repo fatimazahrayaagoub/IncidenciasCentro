@@ -23,6 +23,7 @@ import java.util.List;
 @Builder
 public class Usuario implements UserDetails {
 
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -38,6 +39,7 @@ public class Usuario implements UserDetails {
     @NotBlank
     @Pattern(regexp = "^[0-9]{8}[A-Za-z]$",message = "el dni debe tener 9 caracteres")
     @Column(length = 9)
+    @JsonIgnore
     private String dni;
 
     @Email(message = "lo que has introducido no es un email")
@@ -46,6 +48,7 @@ public class Usuario implements UserDetails {
 
     @Pattern(regexp = "^[6-9][0-9]{8}$" ,message = "lo que has introducido no es  un telefono")
     @Column(length = 15)
+    @JsonIgnore
     private String telefono;
 
     @NotBlank
